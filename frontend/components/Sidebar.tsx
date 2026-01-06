@@ -56,11 +56,7 @@ export function Sidebar({ className }: { className?: string }) {
             <div className="p-4 border-t border-gray-200">
                 <div className="flex items-center gap-3 mb-4 px-2">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
-                        {session?.user?.image ? (
-                            <img src={session.user.image} alt={session.user.name || 'User'} className="w-10 h-10 rounded-full" />
-                        ) : (
-                            <User className="w-5 h-5" />
-                        )}
+                        <User className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-gray-900 truncate">

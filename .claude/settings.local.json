@@ -47,7 +47,13 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly)",
-      "Bash(cmd /c \"dir /b E:\\\\CODING\\\\Hackathon2-Phase2\\\\history\\\\prompts\\\\modern-ui-design 2>nul | find /c /v \"\"\")"
+      "Bash(cmd /c \"dir /b E:\\\\CODING\\\\Hackathon2-Phase2\\\\history\\\\prompts\\\\modern-ui-design 2>nul | find /c /v \"\"\")",
+      "Skill(skill-creator-pro)",
+      "Skill(fetch-library-docs)",
+      "Bash(export CONTEXT7_API_KEY=ctx7sk-d864f498-0bf2-4b62-b1d0-f0ea0b60e91b)",
+      "Bash(chmod +x .claude/skills/openai-chatkit/scripts/chatkit-helper.sh)",
+      "WebFetch(domain:openai.github.io)",
+      "WebFetch(domain:github.com)"
     ]
   }
 }

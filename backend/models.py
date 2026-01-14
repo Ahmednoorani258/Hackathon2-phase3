@@ -17,6 +17,8 @@ class User(SQLModel, table=True):
 
     # Relationship to tasks - each user has many tasks
     tasks: List["Task"] = Relationship(back_populates="user", cascade_delete=True)
+    # Relationship to conversations - each user has many conversations
+    conversations: List["Conversation"] = Relationship(back_populates="user", cascade_delete=True)
 
 
 class Task(SQLModel, table=True):
@@ -42,6 +44,55 @@ class Task(SQLModel, table=True):
     def update_timestamp(self):
         """Update the updated_at timestamp"""
         self.updated_at = datetime.utcnow()
+
+
+class Conversation(SQLModel, table=True):
+    """
+    Conversation model representing a chat session between user and AI agent.
+    Each conversation belongs to a single user and can only be accessed by that user.
+    The user_id foreign key enforces user isolation at the database level.
+    """
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    user_id: str = Field(foreign_key="user.id", index=True)  # Enforces user isolation
+    title: Optional[str] = Field(default=None, max_length=200, nullable=True)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+    # Relationship to user
+    user: Optional[User] = Relationship(back_populates="conversations")
+    # Relationship to messages
+    messages: List["Message"] = Relationship(back_populates="conversation", cascade_delete=True)
+
+    def handle_concurrent_access_conflict(self, other_conversation) -> bool:
+        """
+        Handle conflicts that may arise from concurrent access to the same conversation.
+
+        Args:
+            other_conversation: Another conversation instance to compare with
+
+        Returns:
+            True if conflict was resolved, False otherwise
+        """
+        # For now, this is a simple check to ensure consistency
+        # In a real implementation, you might want to implement more sophisticated
+        # conflict resolution strategies like last-write-wins or merge strategies
+        return self.updated_at != other_conversation.updated_at
+
+
+class Message(SQLModel, table=True):
+    """
+    Message model representing individual exchanges in a conversation.
+    Each message belongs to a single conversation and is isolated by user context.
+    """
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    conversation_id: uuid.UUID = Field(foreign_key="conversation.id", index=True)
+    role: str = Field(regex="^(user|assistant)$")  # Enum-like validation
+    content: str = Field(max_length=10000)
+    sequence_number: int = Field(index=True)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+    # Relationship to conversation
+    conversation: Optional[Conversation] = Relationship(back_populates="messages")
 
 
 class TaskTag(SQLModel, table=True):

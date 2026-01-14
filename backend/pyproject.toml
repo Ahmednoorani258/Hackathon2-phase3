@@ -17,4 +17,6 @@ dependencies = [
     "slowapi>=0.1.9",
     "sqlalchemy>=2.0.45",
     "sqlmodel>=0.0.31",
+    "openai-agents>=0.1.0",
+    "mcp>=0.1.0",
 ]

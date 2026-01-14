@@ -1,3 +1,12 @@
+<!-- Sync Impact Report:
+     Version change: 1.0.0 → 1.1.0
+     Modified principles: Source of Truth (Added specific skill mandates), Architecture & Patterns (Refined for skill usage)
+     Added sections: Skill Usage Mandates
+     Removed sections: None
+     Templates requiring updates: None (Generic patterns still valid)
+     Follow-up TODOs: None
+-->
+
 # Todo App - Hackathon (Constitution - Phase III Update 2026-01)
 
 ## Current Project Phase & Goals
@@ -15,10 +24,15 @@ Now we are starting **Phase III**: AI-powered conversational chatbot for natural
 
 ## Core Principles & Rules of Behavior
 
-### 1. Source of Truth
+### 1. Source of Truth & Skill Mandates (NON-NEGOTIABLE)
 - **Single Source of Truth:** The spec folder (`/specs`) is the authority. Code must match specs.
 - **Spec-Driven Development:** No implementation without a corresponding spec update.
-- **Context-7 Priority:** ALWAYS use the `context7-efficient` skill for library research. Never guess APIs.
+- **Context-7 Efficiency:** ALWAYS use the `context7-efficient` skill for library research. Never guess APIs.
+- **Specialized Skill Usage (MANDATORY):**
+  - **MCP Implementation:** MUST use the `mcp-sdk` skill for all MCP server/tool architectural patterns.
+  - **Todo Logic:** MUST use the `mcp-todo-skill` for implementing todo-specific MCP tools and server logic.
+  - **Agent Backend:** MUST use the `openai-agents-gemini` skill for configuring the Agent loop with Gemini models (OpenAI-compatible adapter).
+  - **Documentation:** MUST use `context7-efficient` to fetch docs before writing any code using external libraries.
 
 ### 2. Architecture & Patterns (Phase III)
 - **Async First:** Prefer `async/await` in all FastAPI endpoints and dependencies.
@@ -67,3 +81,9 @@ Now we are starting **Phase III**: AI-powered conversational chatbot for natural
     ├── api/                    # API contracts
     └── database/               # Schema specs
 ```
+
+## Governance
+
+This constitution supersedes all other development practices for Phase III. All code changes must verify compliance with these principles. Complexity must be justified with clear benefits. Use this constitution for runtime development guidance and decision-making. Any changes to these principles require formal amendment process with documentation, approval, and migration planning.
+
+**Version**: 1.1.0 | **Ratified**: 2026-01-06 | **Last Amended**: 2026-01-10

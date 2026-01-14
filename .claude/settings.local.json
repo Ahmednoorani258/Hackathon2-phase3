@@ -53,7 +53,9 @@
       "Bash(export CONTEXT7_API_KEY=ctx7sk-d864f498-0bf2-4b62-b1d0-f0ea0b60e91b)",
       "Bash(chmod +x .claude/skills/openai-chatkit/scripts/chatkit-helper.sh)",
       "WebFetch(domain:openai.github.io)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(.specify/scripts/powershell/setup-plan.ps1 -Json)"
     ]
   }
 }

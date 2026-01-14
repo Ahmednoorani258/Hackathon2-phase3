@@ -93,4 +93,34 @@ export async function deleteTask(id: number): Promise<void> {
   });
 }
 
+// Conversation API functions
+export interface Conversation {
+  id: string;
+  title: string;
+  created_at: string;
+  updated_at: string;
+  message_count: number;
+}
+
+export interface ConversationMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  created_at: string;
+}
+
+export async function getConversations(userId: string): Promise<Conversation[]> {
+  return apiRequest<Conversation[]>(`/api/${userId}/conversations`);
+}
+
+export async function getConversationMessages(userId: string, conversationId: string): Promise<ConversationMessage[]> {
+  return apiRequest<ConversationMessage[]>(`/api/${userId}/conversations/${conversationId}/messages`);
+}
+
+export async function deleteConversation(userId: string, conversationId: string): Promise<void> {
+  await apiRequest(`/api/${userId}/conversations/${conversationId}`, {
+    method: 'DELETE',
+  });
+}
+
 export type { Task };
